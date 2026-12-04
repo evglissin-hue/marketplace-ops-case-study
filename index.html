@@ -126,8 +126,13 @@ ol.plain { gap: 6px; }
 .fl-arrow { flex: none; height: 58px; display: grid; align-content: center; color: var(--ink-3); }
 .fl-lev { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; text-align: center; font-size: 13px; }
 .fl-lev li { padding: 0 2px; text-wrap: balance; }
-.wedge { position: relative; height: 38px; }
-.wedge::before { content: ""; position: absolute; inset: 0; background: var(--bar-soft); border-bottom: 1.5px solid var(--bar); clip-path: polygon(0 0, 100% calc(100% - 3px), 100% 100%, 0 100%); }
+.tol { display: grid; gap: 5px; }
+.tol-h { font-size: 13px; line-height: 1.3; color: var(--ink-2); }
+.tol-h b { color: var(--ink); }
+.wedge { position: relative; height: 58px; }
+.wedge svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wedge polygon { fill: #d6e3f4; }
+.wedge line { stroke: var(--bar); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .wedge span { position: absolute; font-size: 12.5px; line-height: 1.2; }
 .wedge .w-l { left: 8px; bottom: 7px; }
 .wedge .w-r { right: 0; top: 2px; font-weight: 600; text-align: right; }
@@ -423,7 +428,7 @@ ol.plain { gap: 6px; }
     <p>Quality issues are sorted in two ways: by where they are caught, and by cause.</p>
     <div class="fig">
 <div class="flow keep"><div class="fl-col solo"><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="Source files and first pass dub" data-tip-rows="Source file issues can be detected automatically.|For example audio issues, missing files, or file duplicates: the dataset has two duplicates for file_171.">Source files and first pass dub</span></div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="Second pass dub" data-tip-rows="The second producer checks the result.">Second pass dub</span></div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box">Production Manager sample check</div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box end"><span class="calc" tabindex="0" data-tip-title="Client" data-tip-rows="The worst case. The target is 0.">Client</span></div></div></div>
-      <div class="wedge"><span class="w-l">Some issues tolerated</span><span class="w-r">As close to 0 as it can be</span></div>
+      <div class="tol"><p class="tol-h"><b>Tolerance for quality issues</b> gets lower at every stage</p><div class="wedge"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,3 100,95 100,100 0,100"/><line x1="0" y1="3" x2="100" y2="95"/></svg><span class="w-l">Some issues tolerated</span><span class="w-r">As close to 0 as it can be</span></div></div>
       <p class="fig-cap">Each issue also has a cause:</p>
 <div class="causes"><div class="fl-box">A producer<small>poor work</small></div><div class="fl-box">The process<small>e.g. second pass dub skipped for some files</small></div><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="The model or the file" data-tip-rows="A machine detects a drop in bitrate and a human ear does not.|So it can reach the client unnoticed.">The model or the file</span><small>e.g. a drop in bitrate</small></div></div>
     </div>
