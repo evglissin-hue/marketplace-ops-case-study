@@ -52,9 +52,13 @@ b, strong { font-weight: 600; }
 /* ---------- numbers that explain themselves ---------- */
 .calc { text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; text-decoration-thickness: 1.5px; cursor: help; }
 .calc:hover, .calc:focus-visible { text-decoration-color: var(--ink); }
-.tip { position: fixed; z-index: 90; left: 0; top: 0; max-width: min(340px, calc(100vw - 16px)); background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding: 8px 11px 9px; pointer-events: none; font-size: 14px; line-height: 1.4; text-align: left; font-weight: 400; color: var(--ink); }
+.tip { position: fixed; z-index: 90; left: 0; top: 0; max-width: min(370px, calc(100vw - 16px)); background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 11px 14px 12px; pointer-events: none; font-size: 14px; line-height: 1.45; text-align: left; font-weight: 400; color: var(--ink); }
 .tip p { margin: 0; }
-.tip-name { font-weight: 600; margin-bottom: 1px; }
+.tip-name { font-weight: 600; }
+  .tip-when { color: var(--bar); font-size: 12.5px; font-weight: 600; margin-top: 1px; }
+  .tip-rows { margin: 8px 0 0; padding: 8px 0 0 17px; border-top: 1px solid var(--line-2); display: grid; gap: 5px; color: var(--ink-2); }
+  .tip-rows li::marker { color: var(--ink-3); }
+  .tip-name + .tip-row, .tip-when + .tip-row { margin-top: 5px; }
 .tip-row { color: var(--ink-2); }
 
 /* ---------- top bar ---------- */
@@ -111,9 +115,17 @@ ol.plain { gap: 6px; }
   linear-gradient(var(--line), var(--line)) 33.3333% 0 / 1px 100% no-repeat,
   linear-gradient(var(--line), var(--line)) 66.6667% 0 / 1px 100% no-repeat; }
 .g-bar { position: relative; z-index: 1; margin: 5px 2px 6px 3px; padding: 6px 7px; border-radius: 4px; background: var(--bar-soft); border-left: 3px solid var(--bar); font-weight: 500; cursor: help; display: grid; align-content: center; text-wrap: balance; }
-.g-bar:hover, .g-bar:focus-visible { background: #d6e3f4; }
+.g-bar { padding-right: 23px; transition: box-shadow 0.12s, background 0.12s; }
+  .g-bar::before { content: "i"; position: absolute; right: 5px; top: 5px; width: 13px; height: 13px; box-sizing: border-box; border: 1.2px solid currentColor; border-radius: 50%; font-size: 9px; line-height: 10.6px; font-weight: 700; text-align: center; color: var(--bar); opacity: 0.75; }
+  .g-bar.first::before { color: var(--ink-3); }
+  .g-bar:hover, .g-bar:focus-visible { background: #d6e3f4; box-shadow: 0 2px 9px rgba(22, 33, 44, 0.16); }
+  .g-bar:hover::before, .g-bar:focus-visible::before { opacity: 1; }
+  .fig-hint { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; line-height: 1.3; font-weight: 500; color: var(--bar); background: var(--bar-soft); border-radius: 999px; padding: 4px 12px 4px 9px; }
+  .fig-hint svg { width: 14px; height: 14px; flex: none; }
 .g-bar.first { background: var(--box); border-left-color: var(--ink-3); }
-.g-bar.ms { padding-right: 26px; }
+  .g-bar.first:hover, .g-bar.first:focus-visible { background: #dfe4e9; }
+.g-bar.ms { padding-right: 46px; }
+  .g-bar.ms::before { right: 27px; top: 50%; transform: translateY(-50%); }
 .g-bar.ms::after { content: ""; position: absolute; right: 9px; top: 50%; width: 10px; height: 10px; background: var(--bar); transform: translateY(-50%) rotate(45deg); }
 
 /* ---------- boxes in a row: the supply funnel and where quality issues are caught ---------- */
@@ -311,7 +323,14 @@ ol.plain { gap: 6px; }
             <li><b>Launches.</b> A new language is a new marketplace with its own supply base. Production Managers are hired first, then producers, and Korean, Russian and Turkish launch in weeks 9 to 12.</li>
           </ul>
         </li>
-        <li><b>Delivery plan.</b> On paper the capacity is enough: 31.5 hours of content per language against 48.8 hours of capacity in French and in German. The time goes into the steps, so the plan is built around them. All three languages start Mon 04 Jan. Trial batches reach the client on <span data-b="it.sent">Mon 11 Jan</span> (Italian) and <span data-b="fr.sent">Thu 14 Jan</span> (French and German). Italian is complete <span data-b="it.done">Thu 25 Feb</span>, French and German <span data-b="fr.done">Thu 18 Mar</span>, <span data-b="fr.vs">7 working days before the deadline</span>, with <span data-b="held">20%</span> of capacity held back. French and German each need <span data-b="fr.need">24</span> producers, Italian <span data-b="it.need">36</span>, at <span data-b="dw.word">2 days a week</span>. Change the three inputs and every date and number updates.</li>
+        <li><b>Delivery plan.</b> Italian is complete <span data-b="it.done">Thu 25 Feb</span>, French and German <span data-b="fr.done">Thu 18 Mar</span>, <span data-b="fr.vs">7 working days before the deadline</span>, with <span data-b="held">20%</span> of capacity held back. French and German each need <span data-b="fr.need">24</span> producers, Italian <span data-b="it.need">36</span>, at <span data-b="dw.word">2 days a week</span>.
+          <ul>
+            <li><b>What takes the time.</b> On paper the capacity is enough: 31.5 hours of content per language against 48.8 hours of capacity in French and in German. The limit is the steps: one course needs <span data-b="course.days">11</span> working days however many producers we have. So courses go first.</li>
+            <li><b>Trial batches.</b> All three languages start Mon 04 Jan, each with a trial batch that has a piece of each content type. Italian has the most capacity, so its batch reaches the client first, on <span data-b="it.sent">Mon 11 Jan</span>. French and German follow on <span data-b="fr.sent">Thu 14 Jan</span>.</li>
+            <li><b>French and German do not wait.</b> They start before the Italian trial batch is checked. If they waited, they would be complete <span data-b="risk.waitDone">Tue 30 Mar</span>, <span data-b="risk.vs">1 working day before the deadline</span>. When the Italian batch is checked they have started <span data-b="risk.startedPct">11%</span> of the minutes, which is <span data-b="risk.cmp">less than</span> the <span data-b="held">20%</span> held back.</li>
+            <li><b>Files.</b> file_171 is in the file list three times and two content names are used twice, so the files are checked before production.</li>
+          </ul>
+        </li>
         <li><b>10x to 20x.</b> A capacity planning tool that shows supply utilisation per language per week and which lever to pull. A forecast exchange with BD and sales, to minimise overselling. Automated quality checks and review by risk, because the number of Production Managers will not grow with volume.</li>
       </ul>
     </div>
@@ -332,14 +351,15 @@ ol.plain { gap: 6px; }
 
     <h3>Principles</h3>
     <ol class="plain">
-      <li><b>Understand first.</b> The first 2 weeks go to the product and the data.</li>
+      <li><b>Understand first.</b> The first 2 weeks go to getting familiar with the product and pulling initial data on key areas (below).</li>
       <li><b>Supply.</b> Each stage of the supply funnel has its own levers. The ones that cost little come first. Paid ones follow once the data shows where a language is short.</li>
-      <li><b>Quality.</b> The later an issue is caught, the less of it we tolerate. At the client the threshold is as close to 0 as it can be.</li>
-      <li><b>Production Managers.</b> Their sample checks must not grow with volume.</li>
+      <li><b>Quality.</b> The later in production flow an issue is caught, the less of it we tolerate. At the client the threshold is as close to 0 as it can be.</li>
+      <li><b>Production Managers.</b> Their sample check capacity will not grow as fast as the number of producers, hence more automation/efficiency is necessary.</li>
     </ol>
 
     <h3>Roadmap</h3>
     <div class="fig">
+      <p class="fig-hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8l9.8 5.3-4.2 1.3 2.5 4.6-1.9 1-2.5-4.6-3.1 3z" fill="currentColor"/></svg>Hover or tap a bar for the detail.</p>
       <div class="scroll" tabindex="0" role="region" aria-label="Roadmap of the first 3 months">
 <div class="gantt" role="img" aria-label="Roadmap of the first 3 months: 12 weeks across, one lane per area">
 <span></span>
@@ -387,7 +407,6 @@ ol.plain { gap: 6px; }
 <span class="g-bar" tabindex="0" style="grid-row:7;grid-column:10 / span 4" data-tip-title="Signal to supply acquisition: Weeks 9 to 12" data-tip-rows="The tool signals to ramp the acquisition up or down, for a given language.">Signal to supply acquisition</span>
 </div>
       </div>
-      <p class="fig-cap">Grey: understand. Blue: act. The diamond is the launch of the three languages. Hover or tap a bar for the detail.</p>
     </div>
 
     <h3>Weeks 1 to 2</h3>
@@ -423,7 +442,7 @@ ol.plain { gap: 6px; }
 
     <h3>Supply acquisition and retention</h3>
     <div class="fig">
-<div class="flow"><div class="fl-col"><div class="fl-box">Channels<small>organic, referral, paid</small></div><ul class="fl-lev"><li>Referral bonuses</li><li>More spend at the top</li></ul></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col"><div class="fl-box">Acquisition funnel<small>screen, ingest, assess, onboard</small></div><ul class="fl-lev"><li>Spend to get leads through</li><li>Review how strict the steps are</li></ul></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col"><div class="fl-box">Active producer<small>first job done well</small></div><ul class="fl-lev"><li>Guaranteed work</li><li><span class="calc" tabindex="0" data-tip-title="Most producers do not work full time" data-tip-rows="950 producers x 25% on dubbing = about 240, so about 24 per language if the 10 languages were equal.|French capacity: 4 hours of content a week = about 48 producer-days a week.|48 / 24 = about 2 days a week each. Italian comes to about 3.">Pay for more days a week</span></li></ul></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col"><div class="fl-box">Retained<small>good producers stay</small></div><ul class="fl-lev"><li>Spend on preventing churn</li><li>Reactivation campaigns</li></ul></div></div>
+<div class="flow"><div class="fl-col"><div class="fl-box">Channels<small>organic, referral, paid</small></div><ul class="fl-lev"><li>Referral bonuses</li><li>More spend at the top of the funnel</li></ul></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col"><div class="fl-box">Acquisition funnel<small>screen, ingest, assess, onboard</small></div><ul class="fl-lev"><li>Spend to get leads through</li><li>Review how strict the steps are</li></ul></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col"><div class="fl-box">Active producer<small>first job done well</small></div><ul class="fl-lev"><li>Guaranteed work</li><li><span class="calc" tabindex="0" data-tip-title="Most producers do not work full time" data-tip-rows="950 producers x 25% on dubbing = about 240, so about 24 per language if the 10 languages were equal.|French capacity: 4 hours of content a week = about 48 producer-days a week.|48 / 24 = about 2 days a week each. Italian comes to about 3.">Pay for more days a week</span></li></ul></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col"><div class="fl-box">Retained<small>good producers stay</small></div><ul class="fl-lev"><li>Spend on preventing churn</li><li>Reactivation campaigns</li></ul></div></div>
       <p class="fig-cap">Under each stage of the supply funnel: the levers that act on it.</p>
     </div>
     <p>Conversion in the funnel is low. Either leads are rejected, or they drop out by themselves. If they are rejected, we review how strict some funnel steps are and let more producers in, and Production Managers check a larger share of their work at first.</p>
@@ -819,8 +838,13 @@ ol.plain { gap: 6px; }
   function show(t) {
     var rows = (t.getAttribute('data-tip-rows') || '').split('|').filter(function (r) { return r !== ''; }).slice(0, 3);
     shown = t;
-    box.innerHTML = '<p class="tip-name">' + esc(t.getAttribute('data-tip-title')) + '</p>' +
-      rows.map(function (r) { return '<p class="tip-row">' + esc(r) + '</p>'; }).join('');
+    var name = t.getAttribute('data-tip-title');
+    var when = /^(.*): (Weeks \d+ to \d+)$/.exec(name);
+    box.innerHTML = '<p class="tip-name">' + esc(when ? when[1] : name) + '</p>' +
+      (when ? '<p class="tip-when">' + esc(when[2]) + '</p>' : '') +
+      (rows.length > 1
+        ? '<ul class="tip-rows">' + rows.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>'
+        : rows.map(function (r) { return '<p class="tip-row">' + esc(r) + '</p>'; }).join(''));
     box.hidden = false;
     t.setAttribute('aria-describedby', 'tip');
     var r = t.getClientRects()[0] || t.getBoundingClientRect();
