@@ -302,8 +302,8 @@ ol.plain { gap: 6px; }
       <h2>In short</h2>
       <ul>
         <li><b>First 3 months.</b> 2 weeks to understand the product and the data, then supply acquisition and retention, quality and the three language launches side by side. Levers that cost little come first.</li>
-        <li><b>Delivery plan.</b> All three languages start Mon 04 Jan. Italian is complete <span data-b="it.done">Thu 25 Feb</span>, French and German <span data-b="fr.done">Thu 18 Mar</span>, <span data-b="fr.vs">7 working days before the deadline</span>, with <span data-b="held">20%</span> of capacity held back.</li>
-        <li><b>10x to 20x.</b> A capacity planning tool, a forecast exchange with BD and sales, and automated quality checks, because the number of Production Managers will not grow with volume.</li>
+        <li><b>Delivery plan.</b> All three languages start Mon 04 Jan, each with a trial batch: Italian's goes to the client on <span data-b="it.sent">Mon 11 Jan</span>, French and German on <span data-b="fr.sent">Thu 14 Jan</span>. Italian is complete <span data-b="it.done">Thu 25 Feb</span>, French and German <span data-b="fr.done">Thu 18 Mar</span>, <span data-b="fr.vs">7 working days before the deadline</span>, with <span data-b="held">20%</span> of capacity held back. French and German each need <span data-b="fr.need">24</span> producers, Italian <span data-b="it.need">36</span>, at <span data-b="dw.word">2 days a week</span>.</li>
+        <li><b>10x to 20x.</b> A capacity planning tool that shows supply utilisation per language per week and which lever to pull. A forecast exchange with BD and sales, to minimise overselling. Automated quality checks and review by risk, because the number of Production Managers will not grow with volume.</li>
       </ul>
     </div>
     <p class="hint"><span class="calc" tabindex="0" data-tip-title="Like this" data-tip-rows="Every number I worked out or assumed says where it comes from.|Numbers taken straight from the brief have no underline.">Dotted numbers</span> show their calculation when you hover or tap. The three inputs in Part 2 change the plan.</p>
@@ -718,6 +718,7 @@ ol.plain { gap: 6px; }
       put(k + '.fin', x.fin);
       put(k + '.dub', x.dub);
       put(k + '.prod', need + ' at ' + dwWord());
+      put(k + '.need', need);
       put(k + '.spare', x.spare > 0 ? x.spare + '%' : 'none');
       all('[data-late="' + k + '"]').forEach(function (e) { e.hidden = !x.late; });
       all('td [data-b="' + k + '.done"]').forEach(function (e) { e.classList.toggle('late', x.late); });
