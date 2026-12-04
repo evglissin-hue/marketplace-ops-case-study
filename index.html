@@ -318,8 +318,8 @@ ol.plain { gap: 6px; }
         <li><b>First 3 months.</b> 2 weeks to understand the product and the data, then three things side by side:
           <ul>
             <li><b>Supply.</b> Low conversion can mean leads are rejected or leads drop out, and each needs its own lever. Levers that cost little come first, paid ones where the data shows a language is short.</li>
-            <li><b>Quality.</b> Not every issue is a producer's fault: some come from the process, the model or the file. Issues are sorted by cause and by where they are caught, and the later one is caught, the less of it we tolerate.</li>
-            <li><b>Launches.</b> A new language is a new marketplace with its own supply base. Production Managers are hired first, then producers, and Korean, Russian and Turkish launch in weeks 9 to 12.</li>
+            <li><b>Quality.</b> Quality issues can come from a producer, from the process, or from the model or the file. Issues are sorted by cause and by where they are caught, and the later one is caught, the less of it we tolerate.</li>
+            <li><b>Launches.</b> Each new language needs its own supply base. Production Managers are hired first, then producers, and Korean, Russian and Turkish launch in weeks 9 to 12.</li>
           </ul>
         </li>
         <li><b>Delivery plan.</b> Italian is complete <span data-b="it.done">Thu 25 Feb</span>, French and German <span data-b="fr.done">Thu 18 Mar</span>, <span data-b="fr.vs">7 working days before the deadline</span>, with <span data-b="held">20%</span> of capacity held back. French and German each need <span data-b="fr.need">24</span> producers, Italian <span data-b="it.need">36</span>, at <span data-b="dw.word">2 days a week</span>.
@@ -449,7 +449,7 @@ ol.plain { gap: 6px; }
     <h3>Quality</h3>
     <p>Quality issues are sorted in two ways: by production flow stage, and by cause.</p>
     <div class="fig">
-<div class="flow keep"><div class="fl-col solo"><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="Source files and first pass dub" data-tip-rows="Source file issues can be detected automatically.|For example audio issues, missing files, or file duplicates: the dataset has two duplicates for file_171.">Source files and first pass dub</span></div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="Second pass dub" data-tip-rows="The second producer checks the result.">Second pass dub</span></div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box">Production Manager sample check</div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box end"><span class="calc" tabindex="0" data-tip-title="Client" data-tip-rows="The worst case. The target is 0.">Client</span></div></div></div>
+<div class="flow keep"><div class="fl-col solo"><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="Source files and first pass dub" data-tip-rows="Source file issues can be detected automatically.|For example audio issues, missing files, or file duplicates: the dataset has two duplicates for file_171.">Source files and first pass dub</span></div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="Second pass dub" data-tip-rows="The second producer checks the result.">Second pass dub</span></div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box">Production Manager sample check</div></div><span class="fl-arrow" aria-hidden="true">&rarr;</span><div class="fl-col solo"><div class="fl-box end"><span class="calc" tabindex="0" data-tip-title="Client" data-tip-rows="The worst place to catch an issue, so the target here is 0.">Client</span></div></div></div>
       <div class="stairs"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,4 25,4 25,36 50,36 50,68 75,68 75,96 100,96 100,100 0,100"/><polyline points="0,4 25,4 25,36 50,36 50,68 75,68 75,96 100,96"/></svg><span class="st-l">Some issues tolerated</span><span class="st-r">As close to 0 as it can be</span></div>
       <p class="fig-cap">Each issue also has a cause:</p>
 <div class="causes"><div class="fl-box">A producer<small>poor work</small></div><div class="fl-box">The process<small>e.g. second pass dub skipped for some files</small></div><div class="fl-box"><span class="calc" tabindex="0" data-tip-title="The model or the file" data-tip-rows="A machine detects a drop in bitrate and a human ear does not.|So it can reach the client unnoticed.">The model or the file</span><small>e.g. a drop in bitrate</small></div></div>
@@ -468,7 +468,7 @@ ol.plain { gap: 6px; }
   <li>First, we hire Production Managers who can support the language. Supply acquisition for producers starts after that.</li>
   <li>Before launch we run trial work that is not for a real customer.</li>
   <li>Production Managers check a larger share of jobs (as compared to the usual %) until quality is up to standard.</li>
-  <li>Dialects: we decide explicitly whether we support more than one. If we do, we need supply for each.</li>
+  <li>For languages with dialects we decide upfront whether we support more than one, as each one needs its own supply.</li>
 </ul>
 
     <h3>What I would measure</h3>
@@ -500,16 +500,16 @@ ol.plain { gap: 6px; }
 
     <h3>Approach and assumptions</h3>
 <ol class="plain" id="assumptions">
-  <li><b>Capacity.</b> Full capacity might not be enough, and not all of it might be required.</li>
+  <li><b>Capacity.</b> The plan checks whether the stated capacity is enough, and how much of it is left unused.</li>
   <li><b>Trial batches.</b> They go first, one per language, with a piece of each content type (audio and video). The Production Manager checks it, then it goes to the client.</li>
-  <li><b>Italian first.</b> The language with the highest capacity goes first. Here that is Italian: its trial batch covers audio and video and gives us the first quality checks. The French and German trial batches follow.</li>
+  <li><b>Italian first.</b> Italian has the highest capacity, so it goes first. Its trial batch covers audio and video and gives us the first quality checks. The French and German trial batches follow.</li>
   <li><b>Italian&#x27;s week 1.</b> Italian uses its spare capacity on the trial batch: each of the seven trial pieces has its own producer at every step. They are finished on <span class="calc" tabindex="0" data-b="it.fin" data-t="a.itfin">Fri 08 Jan</span>, checked on <span data-b="it.sent">Mon 11 Jan</span> and sent to the client that day.</li>
   <li><b>Check of the dub.</b> The Production Manager checks each trial dub after second pass dub, before captions and post / mixing. In Italian all seven are through second pass dub on <span data-b="it.dub">Thu 07 Jan</span>.</li>
-  <li><b>Capacity held back.</b> <span class="calc" tabindex="0" data-b="held" data-t="a.held">20%</span> of capacity is held back for redoing work and for other issues. It is the first input of the plan.</li>
-  <li><b>French and German do not wait.</b> They start on Mon 04 Jan, before the Italian check.<ul><li>The risk: the Italian check finds a problem that French and German have already repeated.</li><li>Why we take it: waiting puts the deadline at risk. If they start after the Italian trial batch is checked, on <span data-b="risk.waitStart">Tue 12 Jan</span>, they are complete <span class="calc" tabindex="0" data-b="risk.waitDone" data-t="a.wait">Tue 30 Mar</span>, <span data-b="risk.vs">1 working day before the deadline</span>.</li><li>What limits it: when the Italian trial batch is checked, French and German have started <span data-b="risk.started">9</span> of <span class="calc" tabindex="0" data-tip-title="70 pieces" data-tip-rows="13 courses, cut into 4 pieces each: 52.|42 shorter contents, grouped into 18 pieces of up to 35 minutes.">70 pieces</span>, <span class="calc" tabindex="0" data-b="risk.startedPct" data-t="a.started">11%</span> of the minutes, which is <span data-b="risk.cmp">less than</span> the <span data-b="held">20%</span> held back.</li></ul></li>
+  <li><b>Capacity held back.</b> <span class="calc" tabindex="0" data-b="held" data-t="a.held">20%</span> of capacity is held back for redoing work and for other issues (first input of the plan).</li>
+  <li><b>French and German do not wait.</b> They start on Mon 04 Jan, before the Italian check.<ul><li>The risk is that the Italian check finds a problem that French and German have already repeated.</li><li>We take it because waiting puts the deadline at risk: if they start after the Italian trial batch is checked, on <span data-b="risk.waitStart">Tue 12 Jan</span>, they are complete <span class="calc" tabindex="0" data-b="risk.waitDone" data-t="a.wait">Tue 30 Mar</span>, <span data-b="risk.vs">1 working day before the deadline</span>.</li><li>By the time the Italian trial batch is checked, French and German have started <span data-b="risk.started">9</span> of <span class="calc" tabindex="0" data-tip-title="70 pieces" data-tip-rows="13 courses, cut into 4 pieces each: 52.|42 shorter contents, grouped into 18 pieces of up to 35 minutes.">70 pieces</span> (<span class="calc" tabindex="0" data-b="risk.startedPct" data-t="a.started">11%</span> of the minutes), which is <span data-b="risk.cmp">less than</span> the <span data-b="held">20%</span> held back.</li></ul></li>
   <li><b>One producer per content.</b> For example because of dialects. Second pass dub is done by a different producer.</li>
-  <li><b>Captions and post / mixing.</b> They are done <span data-b="sbs.word">side by side</span>. It is the second input of the plan.</li>
-  <li><b>Days a week.</b> Producers work <span class="calc" tabindex="0" data-tip-title="The default is 2 days a week" data-tip-rows="950 producers x 25% on dubbing = about 240, so about 24 per language if the 10 languages were equal.|French: 4 hours of content a week = 48 producer-days a week.|48 / 24 = about 2 days a week each."><span data-b="dw.word">2 days a week</span></span> on dubbing. It is the third input of the plan. It changes the producers required. The dates do not depend on it.</li>
+  <li><b>Captions and post / mixing.</b> They are done <span data-b="sbs.word">side by side</span> (second input of the plan).</li>
+  <li><b>Days a week.</b> Producers work <span class="calc" tabindex="0" data-tip-title="The default is 2 days a week" data-tip-rows="950 producers x 25% on dubbing = about 240, so about 24 per language if the 10 languages were equal.|French: 4 hours of content a week = 48 producer-days a week.|48 / 24 = about 2 days a week each."><span data-b="dw.word">2 days a week</span></span> on dubbing (third input of the plan). It changes the producers required. The dates do not depend on it.</li>
   <li><b>Files.</b> Before production we check the files automatically for repeats, unsupported formats and other issues.</li>
 </ol>
 
@@ -592,7 +592,7 @@ ol.plain { gap: 6px; }
   <section class="sec" id="scale" aria-labelledby="h-scale">
     <h2 id="h-scale">Part 2, question 2: 10x to 20x</h2>
     <p class="q"><span>The question</span>What would you build to make the broader process scalable and manageable as we 10x-20x volumes?</p>
-    <p>Two things decide whether we get to 10x to 20x: capacity, and quality, which is what is likely to slip.</p>
+    <p>To get to 10x to 20x we need enough capacity, and quality is the thing most likely to slip along the way.</p>
 
     <h3><span class="n">1</span>Capacity planning tool</h3>
     <p>It forecasts demand and supply capacity, and recommends action to ensure that client deadlines are hit and supply is utilised well.</p>
@@ -601,9 +601,9 @@ ol.plain { gap: 6px; }
     </div>
     <p>A good capacity planner shows where the capacity comes from:</p>
 <ul class="plain">
-  <li><span class="calc" tabindex="0" data-tip-title="About 4,800 producers at 20x" data-tip-rows="950 producers x 25% on dubbing = about 240 today.|20x with nothing else changed: 240 x 20 = 4,800.">More supply</span>: supply acquisition, and producers who move over from transcription.</li>
+  <li><span class="calc" tabindex="0" data-tip-title="About 4,800 producers at 20x" data-tip-rows="950 producers x 25% on dubbing = about 240 today.|20x with nothing else changed: 240 x 20 = 4,800.">More supply</span>, from supply acquisition and from producers who move over from transcription.</li>
   <li>More days a week from the producers we already have.</li>
-  <li>Higher throughput: less time per unit of work, from shorter steps, less waiting between steps and steps done side by side.</li>
+  <li>Higher throughput, i.e. less time per unit of work (shorter steps, less waiting between steps, steps done side by side).</li>
 </ul>
 
     <h3><span class="n">2</span>Working with BD and sales</h3>
@@ -617,10 +617,10 @@ ol.plain { gap: 6px; }
 <ul class="plain">
   <li>Automatic checks for what a machine detects better than an ear: loudness, timing, sync, bitrate, speech rate.</li>
   <li>These checks run beside the human review first. One replaces a human check only once the two agree often enough.</li>
-  <li>Review by risk: new producers and rush jobs are checked in full, proven producers are sampled.</li>
+  <li>We review by risk, e.g. new producers and rush jobs are checked in full, while proven producers are only sampled.</li>
   <li>A reference set per language: 20 to 30 pieces where we already know the right result, mixed into normal work without a label and scored automatically. It also serves as the test after onboarding. It is refreshed regularly, so producers cannot learn it.</li>
   <li>One list of issue types and one score per job, which decides who gets work first.</li>
-  <li>When a language goes red, we find who is failing and why, warn them, and offboard them if it continues.</li>
+  <li>When quality in a language drops below the threshold, we look at which producers are behind it and why, warn them, and offboard them if it continues.</li>
   <li>Longer term: a propensity model that predicts which jobs are likely to have quality issues, for example from the producer's history, the content type and the language. Checks then go first to the jobs with the highest risk.</li>
 </ul>
   </section>
