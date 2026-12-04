@@ -143,6 +143,9 @@ ol.plain { gap: 6px; }
 .t tbody th { font-weight: 600; }
 .t tr:last-child th, .t tr:last-child td { border-bottom: 0; }
 .t td { white-space: nowrap; }
+.t.wrap td { white-space: normal; }
+.t.wrap tbody th { white-space: nowrap; vertical-align: top; }
+.t.wrap td { vertical-align: top; }
 .t .late { color: var(--bad); font-weight: 600; }
 .t .tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 9px; background: #fbe9e7; color: var(--bad); font-size: 12px; font-weight: 600; }
 .t.num th:not(:first-child), .t.num td { text-align: right; }
@@ -440,6 +443,20 @@ ol.plain { gap: 6px; }
   <li>Production Managers check a larger share of jobs (as compared to the usual %) until quality is up to standard.</li>
   <li>Dialects: we decide explicitly whether we support more than one. If we do, we need supply for each.</li>
 </ul>
+
+    <h3>What I would measure</h3>
+    <div class="fig">
+<table class="t wrap">
+<thead><tr><th scope="col">Area</th><th scope="col">Measures</th></tr></thead>
+<tbody>
+<tr><th scope="row">Supply</th><td>Conversion by funnel step and channel. Time from lead to a first job done well. Retention of good producers.</td></tr>
+<tr><th scope="row">Capacity</th><td>Supply utilisation per language per week.</td></tr>
+<tr><th scope="row">Production flow</th><td>Waiting time between steps. Contents delivered on time.</td></tr>
+<tr><th scope="row">Quality</th><td>Issues by the stage where they are caught. Share that reaches the client.</td></tr>
+</tbody>
+</table>
+    </div>
+    <p>Utilisation and waiting time tell a supply problem from a production flow problem. High utilisation means we are short of producers. Low utilisation with late work means pieces are waiting between steps.</p>
   </section>
 
   <section class="sec" id="plan" aria-labelledby="h-plan">
@@ -523,6 +540,7 @@ ol.plain { gap: 6px; }
 
     <h3><span class="n">2</span>When each content is delivered</h3>
     <p>After the trial batch come the courses in the order of the file list, then the shorter contents. A finished content goes to the client the day it is finished.</p>
+    <p>Courses go first because they take longest: one course needs <span data-b="course.days">11</span> working days however many producers we have, because one producer does a given step for the whole course. The remaining shorter contents come last: each is independent, so any free producer can take one. A video piece is in the trial batch, so video issues show up with the first delivery.</p>
     <div class="fig">
       <div class="scroll" tabindex="0" role="region" aria-label="Hours of content delivered in each week, by language">
         <div class="wk" id="wk" style="--weeks:13"><span class="wk-h lab">Week</span><span class="wk-h">1</span><span class="wk-h">2</span><span class="wk-h">3</span><span class="wk-h">4</span><span class="wk-h">5</span><span class="wk-h">6</span><span class="wk-h">7</span><span class="wk-h">8</span><span class="wk-h">9</span><span class="wk-h">10</span><span class="wk-h">11</span><span class="wk-h">12</span><span class="wk-h">13</span><span class="wk-l">Italian</span><span class="wk-c zero"></span><span class="wk-c" tabindex="0"><span class="mk">Trial</span><i style="height:14px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:43px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:54px"></i></span><span class="wk-c" tabindex="0"><span class="mk">Done</span><i style="height:38px"></i></span><span class="wk-c zero"></span><span class="wk-c zero"></span><span class="wk-c zero"></span><span class="wk-c zero"></span><span class="wk-c zero dl"></span><span class="wk-p lab">Delivered so far</span><span class="wk-p">0%</span><span class="wk-p">6%</span><span class="wk-p">18%</span><span class="wk-p">30%</span><span class="wk-p">49%</span><span class="wk-p">61%</span><span class="wk-p">84%</span><span class="wk-p done">100%</span><span class="wk-p"></span><span class="wk-p"></span><span class="wk-p"></span><span class="wk-p"></span><span class="wk-p"></span><span class="wk-l">French, German<small>each</small></span><span class="wk-c zero"></span><span class="wk-c" tabindex="0"><span class="mk">Trial</span><i style="height:14px"></i></span><span class="wk-c" tabindex="0"><i style="height:14px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:14px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:14px"></i></span><span class="wk-c" tabindex="0"><i style="height:29px"></i></span><span class="wk-c" tabindex="0"><i style="height:42px"></i></span><span class="wk-c" tabindex="0"><span class="mk">Done</span><i style="height:22px"></i></span><span class="wk-c zero"></span><span class="wk-c zero dl"></span><span class="wk-p lab">Delivered so far</span><span class="wk-p">0%</span><span class="wk-p">6%</span><span class="wk-p">12%</span><span class="wk-p">24%</span><span class="wk-p">30%</span><span class="wk-p">42%</span><span class="wk-p">55%</span><span class="wk-p">61%</span><span class="wk-p">73%</span><span class="wk-p">91%</span><span class="wk-p done">100%</span><span class="wk-p"></span><span class="wk-p"></span></div>
@@ -573,6 +591,7 @@ ol.plain { gap: 6px; }
   <li>Automatic checks for what a machine detects better than an ear: loudness, timing, sync, bitrate, speech rate.</li>
   <li>These checks run beside the human review first. One replaces a human check only once the two agree often enough.</li>
   <li>Review by risk: new producers and rush jobs are checked in full, proven producers are sampled.</li>
+  <li>A golden set per language: 20 to 30 pieces where we already know the right result, mixed into normal work without a label and scored automatically. It also serves as the test after onboarding. It is refreshed regularly, so producers cannot learn it.</li>
   <li>One list of issue types and one score per job, which decides who gets work first.</li>
   <li>When a language goes red, we find who is failing and why, warn them, and offboard them if it continues.</li>
 </ul>
