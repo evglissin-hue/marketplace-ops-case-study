@@ -115,8 +115,8 @@ ol.plain { gap: 6px; }
   linear-gradient(var(--line), var(--line)) 33.3333% 0 / 1px 100% no-repeat,
   linear-gradient(var(--line), var(--line)) 66.6667% 0 / 1px 100% no-repeat; }
 .g-bar { position: relative; z-index: 1; margin: 5px 2px 6px 3px; padding: 6px 7px; border-radius: 4px; background: var(--bar-soft); border-left: 3px solid var(--bar); font-weight: 500; cursor: help; display: grid; align-content: center; text-wrap: balance; }
-.g-bar { padding-right: 23px; transition: box-shadow 0.12s, background 0.12s; }
-  .g-bar::before { content: "i"; position: absolute; right: 5px; top: 5px; width: 13px; height: 13px; box-sizing: border-box; border: 1.2px solid currentColor; border-radius: 50%; font-size: 9px; line-height: 10.6px; font-weight: 700; text-align: center; color: var(--bar); opacity: 0.75; }
+.g-bar { transition: box-shadow 0.12s, background 0.12s; }
+  .g-bar::before { content: "i"; position: absolute; right: 3px; top: 3px; width: 11px; height: 11px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; font-size: 8px; line-height: 9px; font-weight: 700; text-align: center; color: var(--bar); opacity: 0.75; }
   .g-bar.first::before { color: var(--ink-3); }
   .g-bar:hover, .g-bar:focus-visible { background: #d6e3f4; box-shadow: 0 2px 9px rgba(22, 33, 44, 0.16); }
   .g-bar:hover::before, .g-bar:focus-visible::before { opacity: 1; }
@@ -124,8 +124,7 @@ ol.plain { gap: 6px; }
   .fig-hint svg { width: 14px; height: 14px; flex: none; }
 .g-bar.first { background: var(--box); border-left-color: var(--ink-3); }
   .g-bar.first:hover, .g-bar.first:focus-visible { background: #dfe4e9; }
-.g-bar.ms { padding-right: 46px; }
-  .g-bar.ms::before { right: 27px; top: 50%; transform: translateY(-50%); }
+.g-bar.ms { padding-right: 26px; }
 .g-bar.ms::after { content: ""; position: absolute; right: 9px; top: 50%; width: 10px; height: 10px; background: var(--bar); transform: translateY(-50%) rotate(45deg); }
 
 /* ---------- boxes in a row: the supply funnel and where quality issues are caught ---------- */
