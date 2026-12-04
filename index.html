@@ -86,6 +86,7 @@ h3 .n { color: var(--bar); margin-right: 6px; font-variant-numeric: tabular-nums
 .short { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px 15px; display: grid; gap: 7px; }
 .short h2 { font-size: 15px; letter-spacing: 0; }
 .short ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+  .short ul ul { margin: 4px 0 2px; gap: 3px; }
 .plain { margin: -4px 0 0; padding-left: 22px; display: grid; gap: 5px; }
 .plain li { padding-left: 2px; }
 .plain ul { margin: 4px 0 2px; padding-left: 20px; display: grid; gap: 3px; }
@@ -303,7 +304,13 @@ ol.plain { gap: 6px; }
     <div class="short">
       <h2>In short</h2>
       <ul>
-        <li><b>First 3 months.</b> A 12-week roadmap in five tracks. 2 weeks to understand the product and the data, then supply, quality and the launch of Korean, Russian and Turkish side by side. Supply levers that cost little come first. The later a quality issue is caught, the less of it we tolerate. A new language is a new marketplace: Production Managers are hired first, then producers.</li>
+        <li><b>First 3 months.</b> 2 weeks to understand the product and the data, then three things side by side:
+          <ul>
+            <li><b>Supply.</b> Low conversion can mean leads are rejected or leads drop out, and each needs its own lever. Levers that cost little come first, paid ones where the data shows a language is short.</li>
+            <li><b>Quality.</b> Not every issue is a producer's fault: some come from the process, the model or the file. Issues are sorted by cause and by where they are caught, and the later one is caught, the less of it we tolerate.</li>
+            <li><b>Launches.</b> A new language is a new marketplace with its own supply base. Production Managers are hired first, then producers, and Korean, Russian and Turkish launch in weeks 9 to 12.</li>
+          </ul>
+        </li>
         <li><b>Delivery plan.</b> On paper the capacity is enough: 31.5 hours of content per language against 48.8 hours of capacity in French and in German. The time goes into the steps, so the plan is built around them. All three languages start Mon 04 Jan. Trial batches reach the client on <span data-b="it.sent">Mon 11 Jan</span> (Italian) and <span data-b="fr.sent">Thu 14 Jan</span> (French and German). Italian is complete <span data-b="it.done">Thu 25 Feb</span>, French and German <span data-b="fr.done">Thu 18 Mar</span>, <span data-b="fr.vs">7 working days before the deadline</span>, with <span data-b="held">20%</span> of capacity held back. French and German each need <span data-b="fr.need">24</span> producers, Italian <span data-b="it.need">36</span>, at <span data-b="dw.word">2 days a week</span>. Change the three inputs and every date and number updates.</li>
         <li><b>10x to 20x.</b> A capacity planning tool that shows supply utilisation per language per week and which lever to pull. A forecast exchange with BD and sales, to minimise overselling. Automated quality checks and review by risk, because the number of Production Managers will not grow with volume.</li>
       </ul>
